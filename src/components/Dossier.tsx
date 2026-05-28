@@ -8,7 +8,7 @@ export function Dossier() {
       </div>
       <motion.a
         className="dossier__link"
-        href="/resume.pdf"
+        href={`${import.meta.env.BASE_URL}resume.pdf`}
         target="_blank"
         rel="noopener noreferrer"
         initial={{ opacity: 0, y: 30 }}

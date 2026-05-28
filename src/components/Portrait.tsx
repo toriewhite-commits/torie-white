@@ -29,7 +29,7 @@ export function Portrait() {
     <div className="portrait" ref={ref}>
       <img
         className="portrait__img"
-        src="/headshot.jpg"
+        src={`${import.meta.env.BASE_URL}headshot.jpg`}
         alt="Portrait of Torie White"
         loading="eager"
       />

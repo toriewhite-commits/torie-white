@@ -1,11 +1,7 @@
 import { motion } from "framer-motion";
 
 const EMAIL = "toriewhite9@gmail.com";
-const SOCIALS: { label: string; url: string }[] = [
-  { label: "Instagram ↗", url: "https://instagram.com/toriewhitedesigns" },
-  { label: "GitHub ↗", url: "https://github.com/twhite42-pixel" },
-  { label: "LinkedIn ↗", url: "https://www.linkedin.com/in/torie-white" },
-];
+const GITHUB_URL = "https://github.com/twhite42-pixel";
 
 export function Contact() {
   return (
@@ -24,11 +20,9 @@ export function Contact() {
         </motion.a>
       </div>
       <div className="contact__socials">
-        {SOCIALS.map((s) => (
-          <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">
-            {s.label}
-          </a>
-        ))}
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
       </div>
     </section>
   );
