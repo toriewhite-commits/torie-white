@@ -9,7 +9,7 @@ export function Scene() {
     if (!mount) return;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x0a0908, 4.5, 13);
+    scene.fog = new THREE.Fog(0x0a0908, 4, 12);
 
     const camera = new THREE.PerspectiveCamera(
       42,
@@ -17,7 +17,7 @@ export function Scene() {
       0.1,
       100,
     );
-    camera.position.z = 6.5;
+    camera.position.z = 7;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -25,34 +25,19 @@ export function Scene() {
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 
-    const group = new THREE.Group();
-    scene.add(group);
-
-    const outerGeom = new THREE.IcosahedronGeometry(1.9, 1);
+    const outerGeom = new THREE.IcosahedronGeometry(2.1, 1);
     const outerEdges = new THREE.EdgesGeometry(outerGeom);
     const outerWire = new THREE.LineSegments(
       outerEdges,
       new THREE.LineBasicMaterial({
         color: 0xe8e4dc,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.22,
       }),
     );
-    group.add(outerWire);
+    scene.add(outerWire);
 
-    const innerGeom = new THREE.IcosahedronGeometry(0.95, 0);
-    const inner = new THREE.Mesh(
-      innerGeom,
-      new THREE.MeshBasicMaterial({
-        color: 0xc2410c,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.45,
-      }),
-    );
-    group.add(inner);
-
-    const particleCount = 700;
+    const particleCount = 500;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       const r = 3 + Math.random() * 3.5;
@@ -68,9 +53,9 @@ export function Scene() {
       pGeom,
       new THREE.PointsMaterial({
         color: 0xe8e4dc,
-        size: 0.014,
+        size: 0.012,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.4,
         sizeAttenuation: true,
       }),
     );
@@ -87,15 +72,12 @@ export function Scene() {
     const clock = new THREE.Clock();
     const animate = () => {
       const t = clock.getElapsedTime();
-      outerWire.rotation.x = t * 0.12;
-      outerWire.rotation.y = t * 0.18;
-      inner.rotation.x = -t * 0.22;
-      inner.rotation.y = -t * 0.28;
-      inner.rotation.z = t * 0.1;
-      particles.rotation.y = t * 0.03;
+      outerWire.rotation.x = t * 0.06;
+      outerWire.rotation.y = t * 0.09;
+      particles.rotation.y = t * 0.02;
 
-      camera.position.x += (mouse.x * 0.6 - camera.position.x) * 0.04;
-      camera.position.y += (-mouse.y * 0.35 - camera.position.y) * 0.04;
+      camera.position.x += (mouse.x * 0.4 - camera.position.x) * 0.03;
+      camera.position.y += (-mouse.y * 0.25 - camera.position.y) * 0.03;
       camera.lookAt(0, 0, 0);
 
       renderer.render(scene, camera);
@@ -122,7 +104,6 @@ export function Scene() {
       renderer.dispose();
       outerGeom.dispose();
       outerEdges.dispose();
-      innerGeom.dispose();
       pGeom.dispose();
     };
   }, []);
