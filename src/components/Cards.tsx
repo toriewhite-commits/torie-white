@@ -4,23 +4,23 @@ import type { MouseEvent } from "react";
 const cards = [
   {
     num: "A.",
-    title: "GSAP",
-    copy: "Cinematic timelines, scroll-tethered choreography, and pinned sequences with frame-perfect control.",
+    title: "Design",
+    copy: "Visual systems, typography, layout, brand identity. Taste with structure behind it.",
   },
   {
     num: "B.",
-    title: "Framer Motion",
-    copy: "Microinteractions and transitions that breathe — declarative, expressive, and at home in React.",
+    title: "Build",
+    copy: "Front-end and full-stack — React, TypeScript, and the modern web platform end to end.",
   },
   {
     num: "C.",
-    title: "Lenis",
-    copy: "Silken inertia. The scroll itself becomes the first impression — every section glides into place.",
+    title: "Strategy",
+    copy: "UX research, problem-framing, and information architecture. Asking the right questions first.",
   },
   {
     num: "D.",
-    title: "Three.js",
-    copy: "WebGL scenes, particles, shaders. The web rendered in three dimensions, ambient and atmospheric.",
+    title: "Maker",
+    copy: "Product, brand, packaging, the in-between work — running a small e-commerce label on the side.",
   },
 ];
 
@@ -33,7 +33,7 @@ export function Cards() {
 
   return (
     <section className="cards">
-      <div className="section-label">Toolkit — In this study</div>
+      <div className="section-label">Capabilities — What I do</div>
       <div className="cards__grid">
         {cards.map((card, i) => (
           <motion.div
