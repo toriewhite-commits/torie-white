@@ -1,8 +1,11 @@
 import { SmoothScroll } from "./lib/SmoothScroll";
 import { Hero } from "./components/Hero";
 import { Marquee } from "./components/Marquee";
+import { Statement } from "./components/Statement";
 import { IndexList } from "./components/IndexList";
 import { Cards } from "./components/Cards";
+import { Dossier } from "./components/Dossier";
+import { Contact } from "./components/Contact";
 
 export default function App() {
   return (
@@ -10,14 +13,17 @@ export default function App() {
       <SmoothScroll />
       <Hero />
       <Marquee />
+      <Statement />
       <IndexList />
       <Cards />
+      <Dossier />
+      <Contact />
       <footer className="foot">
         <div className="foot__big">
-          Build the <span>slow</span> web.
+          Let's build <span>something</span>.
         </div>
-        <div>© Atelier Volute — MMXXVI</div>
-        <div className="foot__right">Scaffolded · Vite + React + TS</div>
+        <div>© Torie White — MMXXVI</div>
+        <div className="foot__right">Built with Vite, GSAP, Three.js &amp; care</div>
       </footer>
     </div>
   );
