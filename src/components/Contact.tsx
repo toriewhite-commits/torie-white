@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 const EMAIL = "toriewhite9@gmail.com";
-const GITHUB_URL = "https://github.com/twhite42-pixel";
+const GITHUB_URL = "https://github.com/toriewhite-commits";
 
 export function Contact() {
   return (
