@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-const EMAIL = "hello@toriewhite.studio";
+const EMAIL = "toriewhite9@gmail.com";
 const SOCIALS: { label: string; url: string }[] = [
   { label: "Instagram ↗", url: "https://instagram.com/toriewhitedesigns" },
   { label: "GitHub ↗", url: "https://github.com/twhite42-pixel" },
