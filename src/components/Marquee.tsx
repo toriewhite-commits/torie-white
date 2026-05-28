@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
-const words = ["Cinema", "Texture", "Motion", "Silence", "Light", "Edge"];
+const words = ["Designer", "Developer", "Maker", "Brand", "Code", "Craft", "Curious"];
 
 export function Marquee() {
   const trackRef = useRef<HTMLDivElement>(null);
